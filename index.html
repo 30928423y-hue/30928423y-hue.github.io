@@ -59,9 +59,9 @@ footer{background:var(--dark);color:#cfe2dc;padding:42px 0;line-height:1.75}foot
 <div class="wrap">
 <div class="eyebrow">TAIWAN TRAVEL DASHBOARD</div>
 <h1>用數據看台灣，<br>把心動排進行程。</h1>
-<p>從北海岸到墾丁、從山城老街到湖畔日出，透過區域、主題、季節與預算交叉分析，快速找到適合你的台灣特色景點，並直接在網頁上完成行程規劃與分享。</p>
+<p>從北海岸到墾丁、從山城老街到澎湖、金門、馬祖與蘭嶼等外島，透過區域、主題、季節與預算交叉分析，快速找到適合你的台灣特色景點，並直接在網頁上完成行程規劃與分享。</p>
 <div class="hero-actions"><button class="btn orange" onclick="showView('planner')">開始規劃行程</button><a class="btn light" href="#dashboard" style="text-decoration:none">查看景點儀表板</a></div>
-<div class="hero-stats"><div><b id="heroSpots">12</b>精選景點</div><div><b>4</b>大旅遊區域</div><div><b>6</b>主題分類</div><div><b>即時</b>交叉篩選</div></div>
+<div class="hero-stats"><div><b id="heroSpots">18</b>精選景點</div><div><b>5</b>大旅遊區域</div><div><b>6</b>主題分類</div><div><b>即時</b>交叉篩選</div></div>
 </div></div>
 
 <section id="dashboard"><div class="wrap">
@@ -69,7 +69,7 @@ footer{background:var(--dark);color:#cfe2dc;padding:42px 0;line-height:1.75}foot
 
 <div class="filters">
 <label>關鍵字搜尋<input id="fSearch" placeholder="例如：日月潭、老街、海岸"></label>
-<label>區域<select id="fRegion"><option value="">全部區域</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select></label>
+<label>區域<select id="fRegion"><option value="">全部區域</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>外島</option></select></label>
 <label>主題<select id="fCat"><option value="">全部主題</option><option>自然</option><option>文化</option><option>城市</option><option>海岸</option><option>藝術</option><option>建築</option></select></label>
 <label>適合季節<select id="fSeason"><option value="">全部季節</option><option>春季</option><option>夏季</option><option>秋季</option><option>冬季</option></select></label>
 <label>排序<select id="fSort"><option value="pop">人氣最高</option><option value="rating">評分最高</option><option value="costAsc">預算最低</option><option value="costDesc">預算最高</option><option value="hours">停留最久</option></select></label>
@@ -124,7 +124,7 @@ footer{background:var(--dark);color:#cfe2dc;padding:42px 0;line-height:1.75}foot
 </main>
 
 <footer><div class="wrap"><b>島嶼漫遊｜台灣特色景點行程規劃</b><br>
-景點圖片為實景照片，來源包含台灣觀光相關網站與公開旅遊媒體；票價、開放時間與交通狀況可能變動，出發前請再確認官方資訊。太魯閣等山區景點請特別留意天候與園區公告。<br>
+景點圖片為實景照片，來源包含台灣觀光相關網站與公開旅遊媒體；票價、開放時間與交通狀況可能變動，出發前請再確認官方資訊。太魯閣等山區景點請特別留意天候與園區公告；外島行程請預留船班／航班受天候影響的彈性時間。<br>
 <span style="font-size:13px">本站部署於 GitHub Pages。會員與後台為前端示範系統，資料保存在使用者瀏覽器 localStorage，不會傳送到中央伺服器；正式營運時應串接後端 API 與資料庫。</span>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -142,7 +142,13 @@ const SPOTS=[
 {id:"anping",name:"安平古堡與老街",city:"台南市安平區",region:"南部",cat:"文化",season:"冬季",rating:4.6,cost:70,hours:3,pop:86,img:"https://cdn.realisticasia.com/photos/Taiwan/tainan/Anping.jpg",desc:"從荷蘭時期堡壘走進台南歷史，再以老街小吃完成一場文化與味覺旅行。",tags:["歷史","古蹟","小吃"],transport:"台南市區公車安平古堡站"},
 {id:"kenting",name:"墾丁海岸",city:"屏東縣恆春鎮",region:"南部",cat:"海岸",season:"夏季",rating:4.7,cost:1000,hours:6,pop:93,img:"https://www.bestemmingonbekend.nl/wp-content/uploads/2026/06/taiwan-kenting-uitgelicht-585x390.jpg",desc:"沙灘、海灣、燈塔與南國夕陽一次滿足，適合安排兩天一夜放慢步調。",tags:["沙灘","夕陽","度假"],transport:"高鐵左營站轉乘墾丁快線"},
 {id:"pier2",name:"駁二藝術特區",city:"高雄市鹽埕區",region:"南部",cat:"藝術",season:"冬季",rating:4.5,cost:0,hours:3,pop:84,img:"https://ak-d.tripcdn.com/images/1A0f1a000001983fbC03C.jpg",desc:"港邊倉庫群轉化為展覽、裝置藝術與文創市集空間，展現高雄港都的新面貌。",tags:["藝術","港灣","文創"],transport:"輕軌駁二大義站"},
-{id:"pier2mural",name:"駁二大義倉庫群",city:"高雄市鹽埕區",region:"南部",cat:"藝術",season:"春季",rating:4.4,cost:200,hours:2,pop:80,img:"https://luhanhvietnam.com.vn/du-lich/vnt_upload/news/04_2025/trung_tam_nghe_thuat_pier_ii_dai_loan_getmetotaiwan.jpg",desc:"彩繪牆面、鐵道意象與港邊散步路線，適合親子與喜歡拍照的旅人。",tags:["彩繪","親子","散步"],transport:"捷運鹽埕埔站步行"}
+{id:"pier2mural",name:"駁二大義倉庫群",city:"高雄市鹽埕區",region:"南部",cat:"藝術",season:"春季",rating:4.4,cost:200,hours:2,pop:80,img:"https://luhanhvietnam.com.vn/du-lich/vnt_upload/news/04_2025/trung_tam_nghe_thuat_pier_ii_dai_loan_getmetotaiwan.jpg",desc:"彩繪牆面、鐵道意象與港邊散步路線，適合親子與喜歡拍照的旅人。",tags:["彩繪","親子","散步"],transport:"捷運鹽埕埔站步行"},
+{id:"penghu",name:"澎湖玄武岩與跨海大橋",city:"澎湖縣西嶼鄉",region:"外島",cat:"自然",season:"夏季",rating:4.8,cost:1500,hours:6,pop:94,img:"https://news-images.tvbs.com.tw/legacy/img/upload/2020/07/19/20200719100001-cbb155aa.jpg",desc:"柱狀玄武岩、碧海藍天與跨海大橋構成澎湖經典風景，適合結合跳島、浮潛與海鮮美食安排三天兩夜。",tags:["玄武岩","跳島","海鮮"],transport:"飛機至澎湖馬公機場後租車或搭公車"},
+{id:"kinmen",name:"金門翟山坑道與戰地史蹟",city:"金門縣金城鎮",region:"外島",cat:"文化",season:"秋季",rating:4.7,cost:1200,hours:5,pop:90,img:"https://www.travelislife.cc/content/images/kinmen-zhai-shan-tunnel.jpg",desc:"走進翟山坑道、古寧頭與傳統聚落，認識金門獨特的戰地歷史、閩南建築與高粱文化。",tags:["戰地歷史","坑道","聚落"],transport:"飛機至金門尚義機場後搭公車或租車"},
+{id:"matsu",name:"馬祖芹壁聚落",city:"連江縣北竿鄉",region:"外島",cat:"文化",season:"春季",rating:4.8,cost:1600,hours:5,pop:89,img:"https://images.agriharvest.tw/wp-content/uploads/2022/11/1-12-1024x768.jpg",desc:"石屋依山面海，芹壁聚落有「馬祖地中海」之稱；春季至初夏還有機會欣賞藍眼淚。",tags:["石屋聚落","藍眼淚","海景"],transport:"飛機或台馬輪至南竿，再搭船至北竿"},
+{id:"greenisland",name:"綠島朝日溫泉",city:"台東縣綠島鄉",region:"外島",cat:"海岸",season:"夏季",rating:4.7,cost:1400,hours:5,pop:91,img:"https://www.justaiwantour.com/wp-content/uploads/2025/12/Zhaori-Hot-Springs-Green-Island-Ludao-Taitung-%E7%B6%A0%E5%B3%B6-%E6%9C%9D%E6%97%A5%E6%BA%AB%E6%B3%89-1024x682.jpg",desc:"清晨泡在海邊溫泉看日出，再安排浮潛、環島與人權文化園區，體驗綠島的自然與歷史。",tags:["溫泉","浮潛","日出"],transport:"台東富岡漁港搭船至綠島"},
+{id:"lanyu",name:"蘭嶼拼板舟與海岸環島",city:"台東縣蘭嶼鄉",region:"外島",cat:"文化",season:"夏季",rating:4.9,cost:1800,hours:7,pop:93,img:"https://www.taiwantourism.org/th/wp-content/uploads/2021/01/Orchid_Island_Lanyu_big_scenic_spots_pic_650_15.jpg",desc:"達悟族拼板舟、地下屋與壯闊海岸展現蘭嶼獨特文化；造訪時請尊重在地規範與飛魚季禁忌。",tags:["達悟文化","拼板舟","環島"],transport:"台東富岡漁港搭船或搭飛機至蘭嶼"},
+{id:"xiaoliuqiu",name:"小琉球花瓶岩與海龜浮潛",city:"屏東縣琉球鄉",region:"外島",cat:"海岸",season:"春季",rating:4.7,cost:1100,hours:5,pop:92,img:"https://cdn.prod.website-files.com/64e412d46043d1ebeb81ddcb/665ce3e8b8ace4dbceb7a011_FullSizeRender-p-2600.jpeg",desc:"花瓶岩、珊瑚礁海岸與海龜生態讓小琉球成為熱門離島，適合浮潛、獨木舟與環島慢遊。",tags:["海龜","浮潛","花瓶岩"],transport:"屏東東港搭船至小琉球"}
 ];
 const $=id=>document.getElementById(id);
 const money=n=>"NT$"+Math.round(n).toLocaleString("zh-TW");
@@ -169,7 +175,7 @@ function renderDashboard(){
  $("kRating").textContent=list.length?(list.reduce((a,x)=>a+x.rating,0)/list.length).toFixed(2):"-";
  $("kCost").textContent=list.length?money(list.reduce((a,x)=>a+x.cost,0)/list.length):"-";
  $("kHours").textContent=list.length?(list.reduce((a,x)=>a+x.hours,0)/list.length).toFixed(1)+" 小時":"-";
- const rg=group(list,"region"),regions=["北部","中部","南部","東部"].map(r=>[r,(rg[r]||[]).length,`setFilter('fRegion','${r}')`]);
+ const rg=group(list,"region"),regions=["北部","中部","南部","東部","外島"].map(r=>[r,(rg[r]||[]).length,`setFilter('fRegion','${r}')`]);
  bars($("chartRegion"),regions,Math.max(1,...regions.map(x=>x[1])),v=>v+" 個");
  const cg=group(list,"cat"),cats=Object.entries(cg).map(([c,xs])=>[c,xs.reduce((a,x)=>a+x.rating,0)/xs.length,`setFilter('fCat','${c}')`]).sort((a,b)=>b[1]-a[1]);
  bars($("chartCat"),cats,5,v=>v.toFixed(2),true);
@@ -307,7 +313,7 @@ function renderAccount(){
   <div class="panel"><h3>註冊新會員</h3><p class="hint">註冊資料只保存在此瀏覽器。</p><form id="regForm" class="form-grid">
   <label>姓名<input name="name" required></label><label>Email<input name="email" type="email" required></label>
   <label>密碼（至少 8 碼）<input name="password" type="password" minlength="8" required></label>
-  <label>偏好旅遊區域<select name="pref"><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select></label>
+  <label>偏好旅遊區域<select name="pref"><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>外島</option></select></label>
   <div class="error" id="regError"></div><button class="btn orange">註冊並登入</button></form></div></div>`;
   $("loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const user=await login(f.get("email"),f.get("password"));toast("歡迎回來，"+user.name);showView(user.role==="admin"?"admin":"account")}catch(err){$("loginError").textContent=err.message}};
   $("regForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await register(f.get("name"),f.get("email"),f.get("password"),f.get("pref"));toast("註冊成功");renderAccount()}catch(err){$("regError").textContent=err.message}};
@@ -364,30 +370,30 @@ function renderAdmin(){
  <div class="panel"><h3>角色 × 用戶數</h3><p class="hint">點選角色可交叉篩選下方用戶表。</p><div id="adminChartRole"></div></div>
  <div class="panel"><h3>註冊月份趨勢</h3><p class="hint">依用戶建立月份統計。</p><div id="adminChartMonth"></div></div>
  <div class="panel"><h3>偏好區域 × 帳號狀態</h3><p class="hint">交叉查看各地區啟用與停用用戶。</p><div class="table-wrap"><table class="heat"><tr><th>區域</th><th>啟用</th><th>停用</th><th>合計</th></tr>
- ${["北部","中部","南部","東部"].map(r=>{const a=users.filter(u=>u.pref===r&&u.status==="active").length,i=users.filter(u=>u.pref===r&&u.status!=="active").length;return `<tr><th>${r}</th><td style="background:rgba(8,127,111,${.08+a*.15})">${a}</td><td style="background:rgba(228,87,46,${.05+i*.2})">${i}</td><td>${a+i}</td></tr>`}).join("")}</table></div></div>
+ ${["北部","中部","南部","東部","外島"].map(r=>{const a=users.filter(u=>u.pref===r&&u.status==="active").length,i=users.filter(u=>u.pref===r&&u.status!=="active").length;return `<tr><th>${r}</th><td style="background:rgba(8,127,111,${.08+a*.15})">${a}</td><td style="background:rgba(228,87,46,${.05+i*.2})">${i}</td><td>${a+i}</td></tr>`}).join("")}</table></div></div>
  </div>
  <div class="panel" id="adminUsers" style="margin-top:14px"><h3>用戶資料管理</h3><p class="hint">目前顯示 ${list.length}／${users.length} 位用戶。可搜尋、交叉篩選、編輯角色／狀態／偏好區域、刪除用戶或匯出 CSV。</p>
  <div class="toolbar">
  <input id="aSearch" placeholder="搜尋姓名或 Email" value="${esc(adminFilter.q)}">
  <select id="aRole"><option value="">全部角色</option>${["admin","editor","member"].map(r=>`<option ${adminFilter.role===r?"selected":""}>${r}</option>`).join("")}</select>
  <select id="aStatus"><option value="">全部狀態</option><option value="active" ${adminFilter.status==="active"?"selected":""}>啟用</option><option value="inactive" ${adminFilter.status==="inactive"?"selected":""}>停用</option></select>
- <select id="aPref"><option value="">全部偏好區域</option>${["北部","中部","南部","東部"].map(r=>`<option ${adminFilter.pref===r?"selected":""}>${r}</option>`).join("")}</select>
+ <select id="aPref"><option value="">全部偏好區域</option>${["北部","中部","南部","東部","外島"].map(r=>`<option ${adminFilter.pref===r?"selected":""}>${r}</option>`).join("")}</select>
  <button class="btn small" onclick="exportUsers()">匯出 CSV</button>
  <button class="btn small orange" onclick="resetAdminFilter()">清除篩選</button></div>
  <form id="addUserForm" class="toolbar"><input name="name" placeholder="新用戶姓名" required><input name="email" type="email" placeholder="Email" required>
  <select name="role"><option>member</option><option>editor</option><option>admin</option></select>
- <select name="pref"><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select>
+ <select name="pref"><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>外島</option></select>
  <button class="btn small">新增用戶</button></form>
  <div class="table-wrap"><table><tr><th>用戶</th><th>角色</th><th>狀態</th><th>偏好區域</th><th>行程/收藏</th><th>註冊日</th><th>操作</th></tr>
  ${list.map(u=>`<tr><td><b>${esc(u.name)}</b><br><span class="meta">${esc(u.email)}</span></td>
  <td><select onchange="editUser('${u.id}','role',this.value)">${["admin","editor","member"].map(r=>`<option ${u.role===r?"selected":""}>${r}</option>`).join("")}</select></td>
  <td><span class="status ${u.status==="active"?"":"off"}">${u.status==="active"?"啟用":"停用"}</span><select onchange="editUser('${u.id}','status',this.value)" style="margin-top:6px"><option value="active" ${u.status==="active"?"selected":""}>啟用</option><option value="inactive" ${u.status!=="active"?"selected":""}>停用</option></select></td>
- <td><select onchange="editUser('${u.id}','pref',this.value)">${["北部","中部","南部","東部"].map(r=>`<option ${u.pref===r?"selected":""}>${r}</option>`).join("")}</select></td>
+ <td><select onchange="editUser('${u.id}','pref',this.value)">${["北部","中部","南部","東部","外島"].map(r=>`<option ${u.pref===r?"selected":""}>${r}</option>`).join("")}</select></td>
  <td>${(u.trips||[]).length} / ${(u.favs||[]).length}</td><td>${esc(u.created||"-")}</td>
  <td><button class="icon-btn" onclick="renameUser('${u.id}')">改名</button> <button class="icon-btn" ${u.id===me.id?"disabled":""} onclick="deleteUser('${u.id}')">刪除</button></td></tr>`).join("")||'<tr><td colspan="7">沒有符合條件的用戶</td></tr>'}
  </table></div></div>
  </div></div>`;
- bars($("adminChartPref"),["北部","中部","南部","東部"].map(r=>[r,(byPref[r]||[]).length,`setAdminFilter('pref','${r}')`]),Math.max(1,...Object.values(byPref).map(x=>x.length)),v=>v+" 人");
+ bars($("adminChartPref"),["北部","中部","南部","東部","外島"].map(r=>[r,(byPref[r]||[]).length,`setAdminFilter('pref','${r}')`]),Math.max(1,...Object.values(byPref).map(x=>x.length)),v=>v+" 人");
  bars($("adminChartRole"),Object.entries(byRole).map(([r,xs])=>[r,xs.length,`setAdminFilter('role','${r}')`]),Math.max(1,...Object.values(byRole).map(x=>x.length)),v=>v+" 人",true);
  bars($("adminChartMonth"),Object.entries(months).sort().map(([m,n])=>[m,n,"void(0)"]),Math.max(1,...Object.values(months)),v=>v+" 人");
  $("aSearch").oninput=e=>{adminFilter.q=e.target.value;renderAdmin();const el=$("aSearch");el.focus();el.setSelectionRange(el.value.length,el.value.length)};

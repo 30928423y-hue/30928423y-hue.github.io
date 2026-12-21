@@ -137,7 +137,7 @@ footer{background:var(--dark);color:#cfe2dc;padding:42px 0;line-height:1.75}foot
 
 <footer><div class="wrap"><b>島嶼漫遊｜台灣特色景點行程規劃</b><br>
 景點圖片為實景照片，來源包含台灣觀光相關網站與公開旅遊媒體；票價、開放時間與交通狀況可能變動，出發前請再確認官方資訊。太魯閣等山區景點請特別留意天候與園區公告；外島行程請預留船班／航班受天候影響的彈性時間。<br>
-<span style="font-size:13px">本站部署於 GitHub Pages。會員與後台為前端示範系統，資料保存在使用者瀏覽器 localStorage，不會傳送到中央伺服器；正式營運時應串接後端 API 與資料庫。</span>
+<span style="font-size:13px">本站部署於 GitHub Pages。會員與後台為前端系統，資料保存在使用者瀏覽器 localStorage，不會傳送到中央伺服器；正式營運時應串接後端 API 與資料庫。</span>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -208,25 +208,21 @@ function setFilter(id,val){$(id).value=val;renderDashboard();document.querySelec
 function resetFilters(){["fSearch","fRegion","fCat","fSeason"].forEach(id=>$(id).value="");$("fSort").value="pop";renderDashboard()}
 ["fSearch","fRegion","fCat","fSeason","fSort"].forEach(id=>$(id).addEventListener("input",renderDashboard));
 
-/* ---------- Users (front-end demo storage) ---------- */
+/* ---------- Users (front-end storage) ---------- */
 const UKEY="tw_travel_users_v1",SKEY="tw_travel_session_v1";
+const REMOVED_DEMO_EMAILS=new Set(["user@demo.tw","ming@demo.tw","hua@demo.tw","hao@demo.tw","mei@demo.tw","kuo@demo.tw","ting@demo.tw"]);
 async function hash(text){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{return "plain:"+text}}
 function loadUsers(){try{return JSON.parse(localStorage.getItem(UKEY))||[]}catch{return[]}}
 function saveUsers(u){localStorage.setItem(UKEY,JSON.stringify(u))}
 async function seedUsers(){
- if(loadUsers().length)return;
- const seed=[
-  ["系統管理員","admin@taiwan.travel","Admin1234","admin","active","北部","2026-01-05"],
-  ["示範會員","user@demo.tw","Demo1234","member","active","中部","2026-02-12"],
-  ["王小明","ming@demo.tw","Demo1234","member","active","北部","2026-03-03"],
-  ["林小華","hua@demo.tw","Demo1234","member","active","南部","2026-03-18"],
-  ["陳志豪","hao@demo.tw","Demo1234","member","active","東部","2026-04-02"],
-  ["張美玲","mei@demo.tw","Demo1234","member","inactive","中部","2026-04-21"],
-  ["劉建國","kuo@demo.tw","Demo1234","member","active","南部","2026-05-09"],
-  ["黃雅婷","ting@demo.tw","Demo1234","editor","active","北部","2026-06-14"]];
- const users=[];
- for(let i=0;i<seed.length;i++){const [name,email,pw,role,status,pref,created]=seed[i];users.push({id:"u"+(i+1),name,email,pass:await hash(pw),role,status,pref,created,favs:i%3?["sunmoon"]:["jiufen","kenting"],trips:i===1?[{title:"中部湖光山色二日遊",days:2,items:[{spotId:"sunmoon",day:1},{spotId:"xiangshan",day:1},{spotId:"alishan",day:2}],savedAt:"2026-06-20"}]:[]})}
- saveUsers(users);
+ const existing=loadUsers();
+ const cleaned=existing.filter(u=>!REMOVED_DEMO_EMAILS.has(String(u.email||"").toLowerCase()));
+ if(cleaned.length!==existing.length){
+  saveUsers(cleaned);
+  if(!cleaned.some(u=>u.id===localStorage.getItem(SKEY)))localStorage.removeItem(SKEY);
+ }
+ if(cleaned.length)return;
+ saveUsers([{id:"u1",name:"系統管理員",email:"admin@taiwan.travel",pass:await hash("Admin1234"),role:"admin",status:"active",pref:"北部",created:new Date().toISOString().slice(0,10),favs:[],trips:[]}]);
 }
 function currentUser(){const id=localStorage.getItem(SKEY);return loadUsers().find(u=>u.id===id)||null}
 function renderAuth(){
@@ -414,8 +410,8 @@ function renderAdmin(){
  $("aPref").onchange=e=>setAdminFilter("pref",e.target.value);
  $("addUserForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),users=loadUsers();
   if(users.some(u=>u.email.toLowerCase()===String(f.get("email")).toLowerCase())){toast("此 Email 已存在");return}
-  users.push({id:"u"+Date.now(),name:f.get("name"),email:f.get("email"),pass:await hash("Demo1234"),role:f.get("role"),status:"active",pref:f.get("pref"),created:new Date().toISOString().slice(0,10),favs:[],trips:[]});
-  saveUsers(users);toast("用戶已新增，初始密碼 Demo1234");renderAdmin()};
+  users.push({id:"u"+Date.now(),name:f.get("name"),email:f.get("email"),pass:await hash("Temp1234"),role:f.get("role"),status:"active",pref:f.get("pref"),created:new Date().toISOString().slice(0,10),favs:[],trips:[]});
+  saveUsers(users);toast("用戶已新增，初始密碼 Temp1234");renderAdmin()};
 }
 function setAdminFilter(k,v){adminFilter[k]=v;renderAdmin()}
 function resetAdminFilter(){adminFilter={q:"",role:"",status:"",pref:""};renderAdmin()}

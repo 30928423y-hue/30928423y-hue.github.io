@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>島嶼漫遊｜台灣特色景點與行程規劃儀表板</title>
 <meta name="description" content="用儀表板交叉分析台灣特色景點，規劃並分享你的台灣境內旅遊行程。">
+<link rel="canonical" href="https://30928423y-hue.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="島嶼漫遊">
+<meta property="og:title" content="島嶼漫遊｜用數據看台灣，把心動排進行程">
+<meta property="og:description" content="18 個台灣特色景點（含澎湖、金門、馬祖、綠島、蘭嶼、小琉球），用儀表板交叉分析，規劃並分享你的台灣行程。">
+<meta property="og:url" content="https://30928423y-hue.github.io/">
+<meta property="og:image" content="https://cdn1.matadornetwork.com/blogs/1/2021/06/Sun-Moon-Lake-655212322-1200x853.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="島嶼漫遊｜台灣特色景點與行程規劃儀表板">
+<meta name="twitter:description" content="用儀表板交叉分析台灣特色景點，規劃並分享你的台灣境內旅遊行程。">
+<meta name="twitter:image" content="https://cdn1.matadornetwork.com/blogs/1/2021/06/Sun-Moon-Lake-655212322-1200x853.jpg">
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--ink:#17352e;--muted:#64766f;--brand:#087f6f;--brand2:#f2a541;--accent:#e4572e;--line:#dce7e2;--dark:#0d2b26;--radius:18px;--shadow:0 12px 35px rgba(13,43,38,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -309,7 +321,7 @@ function renderAccount(){
   <label>Email<input name="email" type="email" required autocomplete="email"></label>
   <label>密碼<input name="password" type="password" required autocomplete="current-password"></label>
   <div class="error" id="loginError"></div><button class="btn">登入</button></form>
-  <div class="notice" style="margin-top:14px"><b>示範帳號</b><br>管理員：admin@taiwan.travel／Admin1234<br>會員：user@demo.tw／Demo1234</div></div>
+  <div class="notice" style="margin-top:14px">還沒有帳號嗎？可以在右側註冊新會員，開始收藏景點與儲存行程。</div></div>
   <div class="panel"><h3>註冊新會員</h3><p class="hint">註冊資料只保存在此瀏覽器。</p><form id="regForm" class="form-grid">
   <label>姓名<input name="name" required></label><label>Email<input name="email" type="email" required></label>
   <label>密碼（至少 8 碼）<input name="password" type="password" minlength="8" required></label>
@@ -342,10 +354,10 @@ function renderAdmin(){
  const me=currentUser(),box=$("adminContent");
  if(!me||me.role!=="admin"){
   box.innerHTML=`<div class="panel" style="max-width:620px;margin:auto"><h3>管理員登入</h3><p class="hint">後台僅供管理員使用。登入後可查看用戶儀表板、交叉分析與用戶管理功能。</p>
-  <form id="adminLoginForm" class="form-grid"><label>管理員 Email<input name="email" type="email" value="admin@taiwan.travel" required></label>
+  <form id="adminLoginForm" class="form-grid"><label>管理員 Email<input name="email" type="email" required></label>
   <label>密碼<input name="password" type="password" required autocomplete="current-password"></label>
   <div class="error" id="adminLoginError"></div><button class="btn">登入後台</button></form>
-  <div class="notice" style="margin-top:14px">示範管理員帳號：admin@taiwan.travel／Admin1234<br>正式營運前，必須改用後端驗證與資料庫，不能只靠前端登入保護資料。</div></div>`;
+  <div class="notice" style="margin-top:14px">正式營運前，必須改用後端驗證與資料庫，不能只靠前端登入保護資料。</div></div>`;
   $("adminLoginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const u=await login(f.get("email"),f.get("password"));if(u.role!=="admin"){localStorage.removeItem(SKEY);renderAuth();throw new Error("此帳號不是管理員")}toast("管理員登入成功");renderAdmin()}catch(err){$("adminLoginError").textContent=err.message}};
   return;
  }
